@@ -12,6 +12,7 @@ trap 'rm -rf "$TMPDIR_PAGES"' EXIT
 cp -R dist/. "$TMPDIR_PAGES/"
 cd "$TMPDIR_PAGES"
 git init -b gh-pages -q
+git remote add origin https://github.com/rushitavarma28/rematter.git
 git add -A
 git -c user.name="rushitavarma28" -c user.email="rushitavarma28@users.noreply.github.com" \
   commit -qm "Deploy ReMatter to GitHub Pages"
