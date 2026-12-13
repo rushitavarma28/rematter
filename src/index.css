@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #F5F3EB; color: #303832; font-family: Manrope, ui-sans-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #879B83; color: #F5F3EB; }
+.texture {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(135,155,131,0.16) 0, transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(166,161,122,0.14) 0, transparent 40%),
+    radial-gradient(circle at 70% 90%, rgba(222,212,193,0.35) 0, transparent 45%);
+}
+.grain::after {
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.35; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='1'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+input[type='range'] { accent-color: #254C3A; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #CED6C9; border-radius: 99px; }
+*::-webkit-scrollbar-track { background: transparent; }
+@media print { .no-print { display: none !important; } }
