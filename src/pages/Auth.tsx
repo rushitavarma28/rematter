@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Leaf, ArrowLeft, User, AlertCircle, ShieldCheck, ArrowRight } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { Field, inputCls, BtnPrimary } from '../components/ui'
+import { BotanicalArt, ParallaxBotanical } from '../components/Botanical'
 
 /* Name-only entry: no email, no password, no sign-in. Enter a name and
    ReMatter opens (or resumes) your local workspace on this device. */
@@ -21,6 +22,8 @@ export default function Auth({ onBack }: { onBack: () => void }) {
     <div className="min-h-screen bg-ivory texture flex">
       <div className="hidden lg:flex w-[44%] bg-forest text-ivory p-12 flex-col justify-between relative overflow-hidden grain">
         <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-sage/25 blur-3xl"/>
+        <BotanicalArt variant="sprig" className="absolute -left-8 bottom-24 w-48 text-sage opacity-30 rotate-[-8deg]"/>
+        <ParallaxBotanical variant="fern" depth="slow" opacity={0.28} className="absolute -right-4 bottom-10 w-44 text-olive" rotateClass="rotate-[12deg]"/>
         <button onClick={onBack} className="relative flex items-center gap-2 text-ivory/70 hover:text-ivory text-sm font-bold w-fit"><ArrowLeft size={16}/> Back to site</button>
         <div className="relative max-w-md">
           <span className="w-12 h-12 rounded-2xl bg-ivory/15 flex items-center justify-center"><Leaf size={22}/></span>
@@ -29,8 +32,10 @@ export default function Auth({ onBack }: { onBack: () => void }) {
         </div>
         <p className="relative text-xs text-ivory/40">ReMatter · Give materials another purpose</p>
       </div>
-      <div className="flex-1 flex items-center justify-center p-5 sm:p-10">
-        <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} className="w-full max-w-md">
+      <div className="flex-1 flex items-center justify-center p-5 sm:p-10 relative overflow-hidden">
+        <ParallaxBotanical variant="eucalyptus" depth="slow" opacity={0.2} className="pointer-events-none absolute -right-8 bottom-8 w-44 text-sage hidden sm:block" rotateClass="rotate-[10deg]"/>
+        <ParallaxBotanical variant="sprig" depth="fast" opacity={0.16} className="pointer-events-none absolute -left-10 top-16 w-36 text-olive hidden lg:block" rotateClass="-rotate-[10deg]"/>
+        <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} className="w-full max-w-md relative">
           <button onClick={onBack} className="lg:hidden flex items-center gap-2 text-sm font-bold text-forest mb-6"><ArrowLeft size={16}/> Back</button>
           <span className="lg:hidden w-12 h-12 rounded-2xl bg-forest text-ivory flex items-center justify-center mb-5"><Leaf size={22}/></span>
           <h2 className="font-serif text-4xl text-forest">What should we call you?</h2>

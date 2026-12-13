@@ -14,6 +14,7 @@ import Recovery from './pages/Recovery'
 import Reports from './pages/Reports'
 import Settings from './pages/Settings'
 import { CreateProjectModal } from './components/ProjectModals'
+import { FixedBotanicals } from './components/Botanical'
 import { MATERIALS } from './data/materials'
 import { Badge } from './components/ui'
 
@@ -94,7 +95,8 @@ function Shell() {
 
   return (
     <div className="min-h-screen bg-ivory flex">
-      <aside className={`hidden lg:flex flex-col sticky top-0 h-screen bg-cream border-r border-sandlight transition-all duration-300 ${collapsed?'w-[76px]':'w-[248px]'} shrink-0 no-print`}>{sidebarContent}</aside>
+      <FixedBotanicals/>
+      <aside className={`hidden lg:flex flex-col sticky top-0 h-screen bg-cream border-r border-sandlight transition-all duration-300 ${collapsed?'w-[76px]':'w-[248px]'} shrink-0 no-print relative z-10`}>{sidebarContent}</aside>
       <AnimatePresence>{mobileOpen && (
         <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[70] lg:hidden">
           <div className="absolute inset-0 bg-charcoal/45" onClick={()=>setMobileOpen(false)}/>
@@ -102,7 +104,7 @@ function Shell() {
         </motion.div>)}
       </AnimatePresence>
 
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col relative z-10">
         <header className="sticky top-0 z-40 bg-ivory/90 backdrop-blur border-b border-sandlight no-print">
           <div className="flex items-center gap-3 px-4 sm:px-6 h-16 max-w-[1400px] w-full mx-auto">
             <button onClick={()=>setMobileOpen(true)} className="lg:hidden p-2 rounded-lg hover:bg-sandlight text-forest"><Menu size={20}/></button>
