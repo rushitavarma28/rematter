@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Leaf, ScanLine, FolderPlus, Recycle, ArrowRight, ArrowDown, Layers, TrendingUp, Globe2, ShieldCheck, Sparkles, Boxes, FlaskConical, HandHeart } from 'lucide-react'
 import { MATERIALS } from '../data/materials'
 import { EXAMPLE_PHOTOS, exampleThumb } from '../data/examples'
@@ -7,33 +6,12 @@ import { Images, Play } from 'lucide-react'
 
 export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 'scan') => void; onTryExample: (id: string) => void }) {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-
-  /* Parallax: layers move at different rates against scroll (transform-only,
-     GPU-friendly). Hero layers ease up/down with page scroll; the materials
-     and circular sections drift as they pass through the viewport. */
-  const { scrollY, scrollYProgress } = useScroll()
-  const progressScaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 })
-  const heroTextY = useTransform(scrollY, [0, 700], [0, -36])
-  const heroCardY = useTransform(scrollY, [0, 700], [0, 54])
-  const heroOrbY = useTransform(scrollY, [0, 700], [0, 120])
-  const heroOrbY2 = useTransform(scrollY, [0, 700], [0, -80])
-  const materialsRef = useRef<HTMLElement>(null)
-  const { scrollYProgress: matProgress } = useScroll({ target: materialsRef, offset: ['start end', 'end start'] })
-  const matCardY = useTransform(matProgress, [0, 1], [34, -34])
-  const matTextY = useTransform(matProgress, [0, 1], [-16, 16])
-  const matOrbY = useTransform(matProgress, [0, 1], [-40, 60])
-  const circularRef = useRef<HTMLElement>(null)
-  const { scrollYProgress: circProgress } = useScroll({ target: circularRef, offset: ['start end', 'end start'] })
-  const circCardY = useTransform(circProgress, [0, 1], [26, -26])
-  const circTextY = useTransform(circProgress, [0, 1], [-14, 14])
   const stats = [
     { k: 'PET bottle', v: '82% PET', c: '#879B83' }, { k: 'Aluminium can', v: '₹110/kg value', c: '#A6A17A' },
     { k: 'Circuit board', v: 'Cu + Au traces', c: '#795B43' }, { k: 'Cardboard', v: '75% recoverable', c: '#254C3A' },
   ]
   return (
     <div className="bg-ivory texture min-h-screen overflow-x-hidden">
-      {/* Scroll progress */}
-      <motion.div style={{ scaleX: progressScaleX }} className="fixed top-0 left-0 right-0 h-[3px] origin-left bg-gradient-to-r from-sage via-olive to-forest z-[60]"/>
       {/* Nav */}
       <header className="sticky top-0 z-40 backdrop-blur bg-ivory/85 border-b border-sandlight">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
@@ -54,11 +32,8 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
 
       {/* Hero */}
       <section className="relative grain">
-        <motion.div style={{ y: heroOrbY }} className="pointer-events-none absolute -left-28 top-24 w-80 h-80 rounded-full bg-sage/20 blur-3xl"/>
-        <motion.div style={{ y: heroOrbY2 }} className="pointer-events-none absolute -right-24 bottom-0 w-96 h-96 rounded-full bg-olive/20 blur-3xl"/>
         <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-12 gap-12 items-center relative">
-          <motion.div style={{ y: heroTextY }} className="lg:col-span-6">
-          <motion.div initial={{opacity:0, y:24}} animate={{opacity:1,y:0}} transition={{duration:.7}}>
+          <motion.div initial={{opacity:0, y:24}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-sage/40 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-forest"><Sparkles size={13}/> Material intelligence & recovery</span>
             <h1 className="font-serif text-[52px] sm:text-7xl leading-[1.02] text-forest mt-6">Give materials<br/>another <em className="text-olive not-italic font-serif italic">purpose.</em></h1>
             <p className="text-lg text-charcoal/65 leading-relaxed mt-6 max-w-lg">ReMatter helps you see the resources hidden inside the waste you throw away — identify materials from a photo, track them across projects, and find honest, evidence-based recovery pathways.</p>
@@ -69,9 +44,8 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
             <p className="flex items-center gap-2 text-xs text-charcoal/45 mt-5"><ShieldCheck size={14} className="text-sage"/> Estimates are labelled honestly — a photo never pretends to be a measurement.</p>
             <button onClick={()=>scrollTo('how')} className="mt-10 hidden lg:inline-flex items-center gap-2 text-sm font-bold text-forest/70 hover:text-forest">How ReMatter works <ArrowDown size={15} className="animate-bounce"/></button>
           </motion.div>
-          </motion.div>
 
-          <motion.div style={{ y: heroCardY }} initial={{opacity:0, scale:.96}} animate={{opacity:1, scale:1}} transition={{duration:.8, delay:.15}} className="lg:col-span-6 relative">
+          <motion.div initial={{opacity:0, scale:.96}} animate={{opacity:1, scale:1}} transition={{duration:.8, delay:.15}} className="lg:col-span-6 relative">
             <div className="relative rounded-[32px] bg-forest text-ivory p-6 sm:p-8 shadow-2xl overflow-hidden">
               <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-sage/25 blur-2xl"/>
               <div className="absolute -left-10 bottom-0 w-56 h-56 rounded-full bg-olive/20 blur-2xl"/>
@@ -124,11 +98,9 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       </section>
 
       {/* Material intelligence */}
-      <section id="materials" ref={materialsRef} className="bg-forest text-ivory relative overflow-hidden">
-        <motion.div style={{ y: matOrbY }} className="pointer-events-none absolute -top-32 right-[-8rem] w-[28rem] h-[28rem] rounded-full bg-sage/15 blur-3xl"/>
-        <motion.div style={{ y: matOrbY }} className="pointer-events-none absolute -bottom-40 left-[-6rem] w-96 h-96 rounded-full bg-olive/10 blur-3xl"/>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center relative">
-          <motion.div style={{ y: matTextY }}>
+      <section id="materials" className="bg-forest text-ivory">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-sage">Material intelligence</p>
             <h2 className="font-serif text-4xl sm:text-5xl mt-2 leading-tight">A living library of the<br/>materials around us.</h2>
             <p className="text-ivory/65 leading-relaxed mt-5 max-w-md">Every material in ReMatter carries its properties, typical sources, recovery methods, processing considerations and limitations — so recommendations are grounded, not generic.</p>
@@ -141,8 +113,8 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
               ))}
             </div>
             <button onClick={() => onStart()} className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-sage hover:text-ivory transition">Explore the full library <ArrowRight size={15}/></button>
-          </motion.div>
-          <motion.div style={{ y: matCardY }} className="rounded-[28px] bg-ivory text-charcoal p-7 shadow-2xl">
+          </div>
+          <div className="rounded-[28px] bg-ivory text-charcoal p-7 shadow-2xl">
             <p className="text-[11px] font-extrabold uppercase tracking-widest text-olive">Recovery intelligence, explained</p>
             <h3 className="font-serif text-3xl text-forest mt-2">Why aluminium beats plastic film</h3>
             <div className="space-y-4 mt-6">
@@ -153,7 +125,7 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
               ))}
             </div>
             <p className="text-[11px] text-charcoal/40 mt-5 border-t border-sandlight pt-4">Indicative reference rates. ReMatter adjusts for your recorded contamination, condition and separation effort — and shows its assumptions.</p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -216,9 +188,9 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       </section>
 
       {/* Circular */}
-      <section id="circular" ref={circularRef} className="max-w-7xl mx-auto px-5 sm:px-8 pb-20 relative">
-        <div className="rounded-[32px] bg-sandlight/70 border border-sand px-6 py-12 sm:p-14 grid lg:grid-cols-12 gap-10 items-center overflow-hidden relative">
-          <motion.div style={{ y: circTextY }} className="lg:col-span-7 relative">
+      <section id="circular" className="max-w-7xl mx-auto px-5 sm:px-8 pb-20">
+        <div className="rounded-[32px] bg-sandlight/70 border border-sand px-6 py-12 sm:p-14 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-brown">The circular economy</p>
             <h2 className="font-serif text-4xl text-forest mt-2 leading-tight">Waste is a design flaw.<br/>Materials are resources in the wrong place.</h2>
             <p className="text-charcoal/60 leading-relaxed mt-4 max-w-lg">ReMatter exists to close loops — keeping PET in bottles, aluminium in circulation, organics in soil and hazardous fractions in authorised hands. Small, well-measured actions compound.</p>
@@ -227,14 +199,14 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
                 <span key={t as string} className="inline-flex items-center gap-2 text-sm font-bold text-forest"><span className="text-sage">{ic}</span>{t as string}</span>
               ))}
             </div>
-          </motion.div>
-          <motion.div style={{ y: circCardY }} className="lg:col-span-5 grid grid-cols-2 gap-3 relative">
+          </div>
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
             {[['Reuse','Keep value longest'],['Recycle','Recover material value'],['Compost','Return organics to soil'],['Authorised disposal','When recovery is unsafe']].map(([t,d],i)=>(
               <motion.div key={t} initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*0.1}} className="rounded-2xl bg-white p-5 shadow-card">
                 <p className="font-serif text-xl text-forest">{t}</p><p className="text-xs text-charcoal/55 mt-1 leading-relaxed">{d}</p>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
