@@ -4,7 +4,6 @@ import { Leaf, ScanLine, FolderPlus, Recycle, ArrowRight, ArrowDown, Layers, Tre
 import { MATERIALS } from '../data/materials'
 import { EXAMPLE_PHOTOS, exampleThumb } from '../data/examples'
 import { Images, Play } from 'lucide-react'
-import { ParallaxBotanical } from '../components/Botanical'
 
 export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 'scan') => void; onTryExample: (id: string) => void }) {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -57,9 +56,6 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       <section className="relative grain">
         <motion.div style={{ y: heroOrbY }} className="pointer-events-none absolute -left-28 top-24 w-80 h-80 rounded-full bg-sage/20 blur-3xl"/>
         <motion.div style={{ y: heroOrbY2 }} className="pointer-events-none absolute -right-24 bottom-0 w-96 h-96 rounded-full bg-olive/20 blur-3xl"/>
-        <ParallaxBotanical variant="sprig" depth="slow" opacity={0.32} className="pointer-events-none absolute -left-7 top-44 w-44 text-sage hidden md:block" rotateClass="-rotate-[10deg]"/>
-        <ParallaxBotanical variant="fern" depth="fast" opacity={0.28} className="pointer-events-none absolute -right-5 top-16 w-40 text-olive hidden lg:block" rotateClass="rotate-[12deg]"/>
-        <ParallaxBotanical variant="eucalyptus" depth="mid" opacity={0.22} className="pointer-events-none absolute right-[38%] bottom-[-2rem] w-32 text-sage hidden xl:block" rotateClass="rotate-[6deg]"/>
         <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-12 gap-12 items-center relative">
           <motion.div style={{ y: heroTextY }} className="lg:col-span-6">
           <motion.div initial={{opacity:0, y:24}} animate={{opacity:1,y:0}} transition={{duration:.7}}>
@@ -110,9 +106,7 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       </section>
 
       {/* How it works */}
-      <section id="how" className="max-w-7xl mx-auto px-5 sm:px-8 py-20 relative">
-        <ParallaxBotanical variant="eucalyptus" depth="slow" opacity={0.26} className="pointer-events-none absolute -left-12 top-36 w-40 text-sage hidden md:block" rotateClass="rotate-[8deg]"/>
-        <ParallaxBotanical variant="sprig" depth="fast" opacity={0.2} className="pointer-events-none absolute -right-8 bottom-16 w-36 text-olive hidden lg:block" rotateClass="rotate-[14deg]"/>
+      <section id="how" className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-olive">How ReMatter works</p>
         <h2 className="font-serif text-4xl sm:text-5xl text-forest mt-2 max-w-2xl">From discarded object to understood material.</h2>
         <div className="grid md:grid-cols-3 gap-5 mt-10">
@@ -133,8 +127,6 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       <section id="materials" ref={materialsRef} className="bg-forest text-ivory relative overflow-hidden">
         <motion.div style={{ y: matOrbY }} className="pointer-events-none absolute -top-32 right-[-8rem] w-[28rem] h-[28rem] rounded-full bg-sage/15 blur-3xl"/>
         <motion.div style={{ y: matOrbY }} className="pointer-events-none absolute -bottom-40 left-[-6rem] w-96 h-96 rounded-full bg-olive/10 blur-3xl"/>
-        <ParallaxBotanical variant="sprig" depth="slow" opacity={0.3} className="pointer-events-none absolute -left-6 bottom-8 w-48 text-sage hidden md:block" rotateClass="-rotate-[8deg]"/>
-        <ParallaxBotanical variant="fern" depth="fast" opacity={0.26} className="pointer-events-none absolute -right-4 top-14 w-44 text-olive hidden lg:block" rotateClass="rotate-[10deg]"/>
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center relative">
           <motion.div style={{ y: matTextY }}>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-sage">Material intelligence</p>
@@ -166,9 +158,7 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       </section>
 
       {/* Two ways */}
-      <section id="ways" className="max-w-7xl mx-auto px-5 sm:px-8 py-20 relative">
-        <ParallaxBotanical variant="eucalyptus" depth="mid" opacity={0.24} className="pointer-events-none absolute -left-10 top-24 w-36 text-sage hidden lg:block" rotateClass="rotate-[7deg]"/>
-        <ParallaxBotanical variant="sprig" depth="fast" opacity={0.18} className="pointer-events-none absolute -right-6 bottom-10 w-32 text-olive hidden md:block" rotateClass="rotate-[12deg]"/>
+      <section id="ways" className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-olive">Two ways to use ReMatter</p>
         <h2 className="font-serif text-4xl sm:text-5xl text-forest mt-2">A quick answer, or a complete project.</h2>
         <div className="grid md:grid-cols-2 gap-5 mt-10">
@@ -201,8 +191,7 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
 
       {/* Try with an example photo */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-20">
-        <div className="rounded-[32px] bg-white border border-sandlight shadow-card p-6 sm:p-10 relative overflow-hidden">
-          <ParallaxBotanical variant="fern" depth="slow" opacity={0.22} className="pointer-events-none absolute -right-5 -top-8 w-40 text-sage hidden md:block" rotateClass="rotate-[16deg]"/>
+        <div className="rounded-[32px] bg-white border border-sandlight shadow-card p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-olive flex items-center gap-1.5"><Images size={13}/> No photo handy?</p>
@@ -229,8 +218,6 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       {/* Circular */}
       <section id="circular" ref={circularRef} className="max-w-7xl mx-auto px-5 sm:px-8 pb-20 relative">
         <div className="rounded-[32px] bg-sandlight/70 border border-sand px-6 py-12 sm:p-14 grid lg:grid-cols-12 gap-10 items-center overflow-hidden relative">
-          <ParallaxBotanical variant="sprig" depth="slow" opacity={0.28} className="pointer-events-none absolute -left-5 bottom-4 w-40 text-sage hidden md:block" rotateClass="-rotate-[9deg]"/>
-          <ParallaxBotanical variant="eucalyptus" depth="fast" opacity={0.22} className="pointer-events-none absolute -right-4 top-6 w-36 text-olive hidden lg:block" rotateClass="rotate-[10deg]"/>
           <motion.div style={{ y: circTextY }} className="lg:col-span-7 relative">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-brown">The circular economy</p>
             <h2 className="font-serif text-4xl text-forest mt-2 leading-tight">Waste is a design flaw.<br/>Materials are resources in the wrong place.</h2>
@@ -254,8 +241,6 @@ export default function Landing({ onStart, onTryExample }: { onStart: (intent?: 
       {/* CTA */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-24">
         <div className="text-center rounded-[32px] bg-forest text-ivory px-6 py-16 relative overflow-hidden grain">
-          <ParallaxBotanical variant="sprig" depth="slow" opacity={0.34} className="pointer-events-none absolute -left-4 bottom-2 w-44 text-sage hidden md:block" rotateClass="-rotate-[8deg]"/>
-          <ParallaxBotanical variant="vine" depth="fast" opacity={0.3} className="pointer-events-none absolute -right-3 top-6 w-48 text-olive hidden lg:block" rotateClass="rotate-[8deg]"/>
           <h2 className="relative font-serif text-4xl sm:text-6xl leading-tight">Start seeing waste<br/>as material.</h2>
           <p className="relative text-ivory/60 mt-4 max-w-md mx-auto">Create a free workspace, run your first scan, or load the labelled demo data to explore.</p>
           <div className="relative flex flex-wrap justify-center gap-3 mt-8">
