@@ -4,6 +4,22 @@ A multi-project **material intelligence & recovery platform**: identify waste fr
 manage inventories across many projects, analyse material composition, compare recovery
 scenarios with transparent calculations, and export real reports.
 
+## Live site & deployment
+
+**Live:** https://rushitavarma28.github.io/rematter/ (GitHub Pages, served from the
+`gh-pages` branch at repo path `/`).
+
+Redeploy after changes:
+
+```bash
+./scripts/deploy-pages.sh   # npm run build, then force-pushes dist/ to gh-pages
+```
+
+The Vite build uses a relative base (`base: './'`), so the same bundle works at a
+domain root or under the `/rematter/` sub-path. A GitHub Actions workflow
+(`actions/deploy-pages`) can replace the script once the pushing token has the
+`workflow` OAuth scope (`gh auth refresh -h github.com -s workflow`).
+
 ## Run it
 
 ```bash
